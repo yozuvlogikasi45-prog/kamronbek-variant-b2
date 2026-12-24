@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Exam Trainer — 110 Items</title>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --surface-soft: #f9fafb;
+      --text: #111827;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --banner-green: #16a34a;
+      --banner-green-dark: #15803d;
+      --red-border: #ef4444;
+      --red-soft: #fef2f2;
+      --red-text: #b91c1c;
+      --green-soft: #f0fdf4;
+      --green-border: #86efac;
+      --green-text: #15803d;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
+      --shadow-sm: 0 1px 4px rgba(17, 24, 39, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 64px;
+    }
+
+    /* Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--banner-green);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 7px 11px;
+      border-radius: 10px;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-green {
+      background: var(--banner-green);
+      color: #fff;
+    }
+    .btn-green:hover {
+      background: var(--banner-green-dark);
+    }
+
+    .btn-red-outline {
+      background: #fff;
+      color: var(--red-text);
+      border: 2px solid var(--red-border);
+    }
+    .btn-red-outline:hover {
+      background: var(--red-soft);
+    }
+
+    .btn-ghost {
+      background: #f3f4f6;
+      color: #374151;
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover {
+      background: #e5e7eb;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Results Card */
+    .results-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .results-card {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      flex-shrink: 0;
+    }
+
+    .ring-svg {
+      width: 128px;
+      height: 128px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: #fee2e2;
+      stroke-width: 11;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: var(--red-border);
+      stroke-width: 11;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.45s ease, stroke 0.25s ease;
+    }
+
+    .ring-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-pct {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--red-text);
+    }
+
+    .ring-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .results-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .results-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .results-title {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .overall-badge {
+      background: var(--red-soft);
+      color: var(--red-text);
+      border: 1.5px solid var(--red-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .results-top, .pills-row {
+        justify-content: center;
+      }
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .pill.ok {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .pill.bad {
+      background: var(--red-soft);
+      border-color: #fca5a5;
+      color: var(--red-text);
+    }
+
+    .section-scores-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sec-score-chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #374151;
+    }
+
+    /* Jump & Filter Controls */
+    .controls-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .jump-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .jump-btn {
+      min-width: 42px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--red-text);
+      background: #fff;
+      border: 2px solid var(--red-border);
+    }
+    .jump-btn:hover {
+      background: var(--red-soft);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #f3f4f6;
+      color: #374151;
+    }
+    .filter-btn.active {
+      background: #111827;
+      color: #fff;
+    }
+
+    /* Section Block */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scroll-margin-top: 86px;
+    }
+
+    .section-banner {
+      background: var(--banner-green);
+      color: #fff;
+      border-radius: 12px;
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-banner h2 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .points-label {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .listening-note {
+      background: var(--red-soft);
+      border: 1.5px solid #fca5a5;
+      color: var(--red-text);
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-card.is-correct {
+      border-color: var(--green-border);
+      background: #fcfefd;
+    }
+
+    .q-card.is-wrong {
+      border-color: #fca5a5;
+      background: #fffafa;
+    }
+
+    .q-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .q-num {
+      font-size: 13px;
+      font-weight: 800;
+      background: #f3f4f6;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .q-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .q-badge.unanswered {
+      background: #f3f4f6;
+      color: #6b7280;
+    }
+    .q-badge.correct {
+      background: var(--green-soft);
+      color: var(--green-text);
+    }
+    .q-badge.wrong {
+      background: var(--red-soft);
+      color: var(--red-text);
+    }
+
+    .q-text {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 11px;
+    }
+
+    .opts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .opts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 14px;
+      color: #111827;
+    }
+    .opt-btn:hover {
+      border-color: #9ca3af;
+      background: #f9fafb;
+    }
+    .opt-btn.selected {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+    .opt-btn.opt-correct {
+      border-color: var(--banner-green);
+      background: var(--green-soft);
+      color: #14532d;
+      font-weight: 700;
+    }
+    .opt-btn.opt-wrong {
+      border-color: var(--red-border);
+      background: var(--red-soft);
+      color: #7f1d1d;
+      font-weight: 700;
+    }
+
+    .opt-key {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #f3f4f6;
+      font-size: 12px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .text-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fill-input {
+      width: 100%;
+      max-width: 340px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #d1d5db;
+      font-size: 14px;
+      outline: none;
+    }
+    .fill-input:focus {
+      border-color: var(--blue);
+    }
+
+    .q-note {
+      margin-top: 9px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--red-soft);
+      color: var(--red-text);
+      border: 1px solid #fecaca;
+    }
+
+    .empty-msg {
+      background: var(--surface);
+      border: 1px dashed #d1d5db;
+      border-radius: var(--radius);
+      padding: 32px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 200;
+      background: #111827;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">110</div>
+        <div>
+          <div class="brand-title">English Exam Trainer</div>
+          <div class="brand-sub">Sections 1–5 · Scale 0/140</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="checkBtn" class="btn btn-green" type="button">Check Answers</button>
+        <button id="resetBtn" class="btn btn-red-outline" type="button">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Results Card -->
+    <section class="results-card" aria-label="Results">
+      <div class="ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 120 120">
+          <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
+          <circle id="ringFg" class="ring-fg" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+        </svg>
+        <div class="ring-label">
+          <div id="ringPct" class="ring-pct">0%</div>
+          <div class="ring-sub">score</div>
+        </div>
+      </div>
+
+      <div class="results-body">
+        <div class="results-top">
+          <div id="resultsTitle" class="results-title">Results</div>
+          <div id="overallBadge" class="overall-badge">Overall: 0/140</div>
+        </div>
+
+        <div class="pills-row">
+          <span id="pillCorrect" class="pill ok">Correct: 0</span>
+          <span id="pillWrong" class="pill bad">Incorrect: 0</span>
+          <span id="pillListening" class="pill bad">Listening (Always Wrong): 10</span>
+          <span id="pillAnswered" class="pill">Answered: 0 / 110</span>
+        </div>
+
+        <div class="section-scores-row" id="sectionScoresRow"></div>
+      </div>
+    </section>
+
+    <!-- Jump Buttons & Filters -->
+    <section class="controls-card">
+      <div class="jump-buttons" aria-label="Jump to section">
+        <button class="jump-btn" type="button" data-jump="sec-1">1</button>
+        <button class="jump-btn" type="button" data-jump="sec-2">2</button>
+        <button class="jump-btn" type="button" data-jump="sec-3">3</button>
+        <button class="jump-btn" type="button" data-jump="sec-4">4</button>
+        <button class="jump-btn" type="button" data-jump="sec-5">5</button>
+      </div>
+
+      <div class="filter-group" aria-label="Filter questions">
+        <button id="filterAll" class="filter-btn active" type="button" data-filter="all">All (110)</button>
+        <button id="filterListening" class="filter-btn" type="button" data-filter="listening">Listening (Always Wrong) (10)</button>
+        <button id="filterIncorrect" class="filter-btn" type="button" data-filter="incorrect">Incorrect (0)</button>
+      </div>
+    </section>
+
+    <div id="sectionsRoot"></div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const SECTIONS = [
+      { id: 1, title: "1. Choose the correct answer, A, B or C.", pointsLabel: "Points: 0/40", maxPoints: 40 },
+      { id: 2, title: "2. Choose the correct answer, A, B or C.", pointsLabel: "Points: 0/50", maxPoints: 50 },
+      { id: 3, title: "3. Choose the correct answer, A, B or C.", pointsLabel: "Points: 0/10", maxPoints: 10 },
+      { id: 4, title: "4. Listen. Complete the sentences with ONE or TWO words.", pointsLabel: "Points: 0/5", maxPoints: 5 },
+      { id: 5, title: "5. Listen again. Choose the correct answer (a, b or c).", pointsLabel: "Points: 0/5", maxPoints: 5 }
+    ];
+
+    const ITEMS = [
+      // Section 1 (1-40)
+      { id: "s1-1", sec: 1, num: 1, type: "mc", keys: ["A", "B", "C"], text: "___ from Colombia?", opts: ["Are you", "Is you", "Do you"], ans: 0 },
+      { id: "s1-2", sec: 1, num: 2, type: "mc", keys: ["A", "B", "C"], text: "Paul and Vania ___ teachers.", opts: ["is", "are", "am"], ans: 1 },
+      { id: "s1-3", sec: 1, num: 3, type: "mc", keys: ["A", "B", "C"], text: "A: Is Selina from Germany? B: No, she ___.", opts: ["isn't", "aren't", "don't"], ans: 0 },
+      { id: "s1-4", sec: 1, num: 4, type: "mc", keys: ["A", "B", "C"], text: "A: Where is the hotel? B: ___ in the city centre.", opts: ["It", "It's", "They're"], ans: 1 },
+      { id: "s1-5", sec: 1, num: 5, type: "mc", keys: ["A", "B", "C"], text: "I like my new ___.", opts: ["job", "jobs", "work to"], ans: 0 },
+      { id: "s1-6", sec: 1, num: 6, type: "mc", keys: ["A", "B", "C"], text: "Andrew is ___ shop assistant.", opts: ["a", "an", "the"], ans: 0 },
+      { id: "s1-7", sec: 1, num: 7, type: "mc", keys: ["A", "B", "C"], text: "Berlin ___ many good museums.", opts: ["have", "has", "is"], ans: 1 },
+      { id: "s1-8", sec: 1, num: 8, type: "mc", keys: ["A", "B", "C"], text: "We have a daughter. ___ name is Olga.", opts: ["She", "Her", "His"], ans: 1 },
+      { id: "s1-9", sec: 1, num: 9, type: "mc", keys: ["A", "B", "C"], text: "___ is your manager?", opts: ["Who", "What", "Which"], ans: 0 },
+      { id: "s1-10", sec: 1, num: 10, type: "mc", keys: ["A", "B", "C"], text: "This is my ___ laptop.", opts: ["brother", "brother's", "brothers"], ans: 1 },
+      { id: "s1-11", sec: 1, num: 11, type: "mc", keys: ["A", "B", "C"], text: "They ___ any children.", opts: ["haven't got", "hasn't got", "aren't"], ans: 0 },
+      { id: "s1-12", sec: 1, num: 12, type: "mc", keys: ["A", "B", "C"], text: "___ your teachers give you homework?", opts: ["Do", "Does", "Is"], ans: 0 },
+      { id: "s1-13", sec: 1, num: 13, type: "mc", keys: ["A", "B", "C"], text: "Richard ___ playing the guitar.", opts: ["like", "likes", "is like"], ans: 1 },
+      { id: "s1-14", sec: 1, num: 14, type: "mc", keys: ["A", "B", "C"], text: "A: Do you like chocolate? B: Yes, ___.", opts: ["I like", "I do", "I am"], ans: 1 },
+      { id: "s1-15", sec: 1, num: 15, type: "mc", keys: ["A", "B", "C"], text: "Do you ___ this jacket is nice?", opts: ["know", "think", "say"], ans: 1 },
+      { id: "s1-16", sec: 1, num: 16, type: "mc", keys: ["A", "B", "C"], text: "___ check my work emails at the weekend. I relax.", opts: ["I'm not", "I don't", "I doesn't"], ans: 1 },
+      { id: "s1-17", sec: 1, num: 17, type: "mc", keys: ["A", "B", "C"], text: "Chen ___ work at 6.30 p.m. every day.", opts: ["don't", "doesn't", "isn't"], ans: 1 },
+      { id: "s1-18", sec: 1, num: 18, type: "mc", keys: ["A", "B", "C"], text: "Amanda ___ eat meat or fish.", opts: ["don't", "doesn't", "aren't"], ans: 1 },
+      { id: "s1-19", sec: 1, num: 19, type: "mc", keys: ["A", "B", "C"], text: "Angela ___ for a run after work.", opts: ["go", "goes", "going"], ans: 1 },
+      { id: "s1-20", sec: 1, num: 20, type: "mc", keys: ["A", "B", "C"], text: "My mother lives with ___.", opts: ["we", "us", "they"], ans: 1 },
+      { id: "s1-21", sec: 1, num: 21, type: "mc", keys: ["A", "B", "C"], text: "A: Do you want some coffee? B: No, thank you. I don't like ___.", opts: ["it", "them", "him"], ans: 0 },
+      { id: "s1-22", sec: 1, num: 22, type: "mc", keys: ["A", "B", "C"], text: "___ see my mobile phone?", opts: ["Can you", "Are you", "Do you can"], ans: 0 },
+      { id: "s1-23", sec: 1, num: 23, type: "mc", keys: ["A", "B", "C"], text: "I speak a little Japanese, but I ___ read it.", opts: ["can't", "haven't", "am not"], ans: 0 },
+      { id: "s1-24", sec: 1, num: 24, type: "mc", keys: ["A", "B", "C"], text: "December is the ___ month in the year.", opts: ["twelve", "twelfth", "twenty"], ans: 1 },
+      { id: "s1-25", sec: 1, num: 25, type: "mc", keys: ["A", "B", "C"], text: "A: Where are my shoes? B: They're ___ the chair.", opts: ["under", "in", "at"], ans: 0 },
+      { id: "s1-26", sec: 1, num: 26, type: "mc", keys: ["A", "B", "C"], text: "The bank is ___ the cinema and the pharmacy.", opts: ["next", "between", "in"], ans: 1 },
+      { id: "s1-27", sec: 1, num: 27, type: "mc", keys: ["A", "B", "C"], text: "There aren't ___ libraries in this town.", opts: ["some", "any", "a"], ans: 1 },
+      { id: "s1-28", sec: 1, num: 28, type: "mc", keys: ["A", "B", "C"], text: "Where are ___ stairs?", opts: ["the", "a", "an"], ans: 0 },
+      { id: "s1-29", sec: 1, num: 29, type: "mc", keys: ["A", "B", "C"], text: "The post office is on ___ left.", opts: ["a", "the", "an"], ans: 1 },
+      { id: "s1-30", sec: 1, num: 30, type: "mc", keys: ["A", "B", "C"], text: "We play tennis in ___ afternoons.", opts: ["the", "a", "an"], ans: 0 },
+      { id: "s1-31", sec: 1, num: 31, type: "mc", keys: ["A", "B", "C"], text: "___ do the children go to bed?", opts: ["What time", "What", "Who"], ans: 0 },
+      { id: "s1-32", sec: 1, num: 32, type: "mc", keys: ["A", "B", "C"], text: "___ does your mother work for?", opts: ["Who", "Where", "What"], ans: 0 },
+      { id: "s1-33", sec: 1, num: 33, type: "mc", keys: ["A", "B", "C"], text: "What ___ on Saturdays?", opts: ["you do", "do you do", "does you do"], ans: 1 },
+      { id: "s1-34", sec: 1, num: 34, type: "mc", keys: ["A", "B", "C"], text: "Ilka and Jen ___ in class yesterday.", opts: ["wasn't", "weren't", "didn't"], ans: 1 },
+      { id: "s1-35", sec: 1, num: 35, type: "mc", keys: ["A", "B", "C"], text: "Where ___ your parents last night?", opts: ["was", "were", "did"], ans: 1 },
+      { id: "s1-36", sec: 1, num: 36, type: "mc", keys: ["A", "B", "C"], text: "___ quiet. The children are in bed.", opts: ["Be", "Are", "Do"], ans: 0 },
+      { id: "s1-37", sec: 1, num: 37, type: "mc", keys: ["A", "B", "C"], text: "Amy ___ at my house for a week.", opts: ["stay", "stayed", "staying"], ans: 1 },
+      { id: "s1-38", sec: 1, num: 38, type: "mc", keys: ["A", "B", "C"], text: "We ___ the film.", opts: ["not liked", "didn't like", "don't liked"], ans: 1 },
+      { id: "s1-39", sec: 1, num: 39, type: "mc", keys: ["A", "B", "C"], text: "Josefa ___ to the park with her friends.", opts: ["go", "went", "goed"], ans: 1 },
+      { id: "s1-40", sec: 1, num: 40, type: "mc", keys: ["A", "B", "C"], text: "Hassan ___ meet us for lunch tomorrow.", opts: ["can't", "isn't", "wasn't"], ans: 0 },
+
+      // Section 2 (41-90)
+      { id: "s2-41", sec: 2, num: 41, type: "mc", keys: ["A", "B", "C"], text: "Julie comes from France. She ___.", opts: ["is French", "is France", "has French"], ans: 0 },
+      { id: "s2-42", sec: 2, num: 42, type: "mc", keys: ["A", "B", "C"], text: "Richard works in a restaurant. He's a ___.", opts: ["chef", "nurse", "pilot"], ans: 0 },
+      { id: "s2-43", sec: 2, num: 43, type: "mc", keys: ["A", "B", "C"], text: "Our apartment isn't big. It's ___.", opts: ["small", "tall", "wide"], ans: 0 },
+      { id: "s2-44", sec: 2, num: 44, type: "mc", keys: ["A", "B", "C"], text: "We have two children – a son and a ___.", opts: ["sister", "daughter", "niece"], ans: 1 },
+      { id: "s2-45", sec: 2, num: 45, type: "mc", keys: ["A", "B", "C"], text: "Carlos is married. Gabriella is his ___.", opts: ["wife", "husband", "brother"], ans: 0 },
+      { id: "s2-46", sec: 2, num: 46, type: "mc", keys: ["A", "B", "C"], text: "Mustafa has a computer and ___ on his desk.", opts: ["a lamp", "a shoe", "a train"], ans: 0 },
+      { id: "s2-47", sec: 2, num: 47, type: "mc", keys: ["A", "B", "C"], text: "Lottie has a notebook and two ___ on her desk.", opts: ["pens", "beds", "cars"], ans: 0 },
+      { id: "s2-48", sec: 2, num: 48, type: "mc", keys: ["A", "B", "C"], text: "My sister wears a ___ when it's hot.", opts: ["T-shirt", "coat", "scarf"], ans: 0 },
+      { id: "s2-49", sec: 2, num: 49, type: "mc", keys: ["A", "B", "C"], text: "A: I want a new tablet. B: There's a ___ near here.", opts: ["bookshop", "phone shop", "bakery"], ans: 1 },
+      { id: "s2-50", sec: 2, num: 50, type: "mc", keys: ["A", "B", "C"], text: "Let's have bread and ___ for breakfast.", opts: ["cheese", "tickets", "plates"], ans: 0 },
+      { id: "s2-51", sec: 2, num: 51, type: "mc", keys: ["A", "B", "C"], text: "I never eat meat. I don't like chicken or ___.", opts: ["beef", "apples", "rice"], ans: 0 },
+      { id: "s2-52", sec: 2, num: 52, type: "mc", keys: ["A", "B", "C"], text: "Lev starts work at ___ eight.", opts: ["half past", "a quarter to", "about"], ans: 2 },
+      { id: "s2-53", sec: 2, num: 53, type: "mc", keys: ["A", "B", "C"], text: "Jessica ___ home at 7.00 in the evening.", opts: ["gets", "makes", "does"], ans: 0 },
+      { id: "s2-54", sec: 2, num: 54, type: "mc", keys: ["A", "B", "C"], text: "Who ___ dinner in your family?", opts: ["cooks", "plays", "drives"], ans: 0 },
+      { id: "s2-55", sec: 2, num: 55, type: "mc", keys: ["A", "B", "C"], text: "Many people can't ___ chopsticks.", opts: ["use", "wear", "ride"], ans: 0 },
+      { id: "s2-56", sec: 2, num: 56, type: "mc", keys: ["A", "B", "C"], text: "My brother never ___ my birthday.", opts: ["forgets", "loses", "leaves"], ans: 0 },
+      { id: "s2-57", sec: 2, num: 57, type: "mc", keys: ["A", "B", "C"], text: "Can you ___ people's names?", opts: ["remember", "arrive", "listen"], ans: 0 },
+      { id: "s2-58", sec: 2, num: 58, type: "mc", keys: ["A", "B", "C"], text: "She's an artist. She ___ well.", opts: ["draws", "cooks", "drives"], ans: 0 },
+      { id: "s2-59", sec: 2, num: 59, type: "mc", keys: ["A", "B", "C"], text: "I can ___ on a bus.", opts: ["read", "swim", "cook"], ans: 0 },
+      { id: "s2-60", sec: 2, num: 60, type: "mc", keys: ["A", "B", "C"], text: "Edward is six years old. He can't ___.", opts: ["drive", "run", "jump"], ans: 0 },
+      { id: "s2-61", sec: 2, num: 61, type: "mc", keys: ["A", "B", "C"], text: "The third month of the year is ___.", opts: ["March", "May", "April"], ans: 0 },
+      { id: "s2-62", sec: 2, num: 62, type: "mc", keys: ["A", "B", "C"], text: "The month before December is ___.", opts: ["October", "November", "January"], ans: 1 },
+      { id: "s2-63", sec: 2, num: 63, type: "mc", keys: ["A", "B", "C"], text: "That's a nice photo on your ___.", opts: ["wall", "floor", "roof"], ans: 0 },
+      { id: "s2-64", sec: 2, num: 64, type: "mc", keys: ["A", "B", "C"], text: "I want a new ___ for my office.", opts: ["chair", "plate", "spoon"], ans: 0 },
+      { id: "s2-65", sec: 2, num: 65, type: "mc", keys: ["A", "B", "C"], text: "The lamp and the plant are on ___.", opts: ["the table", "the street", "the train"], ans: 0 },
+      { id: "s2-66", sec: 2, num: 66, type: "mc", keys: ["A", "B", "C"], text: "The books in the ___ are good.", opts: ["library", "shower", "garage"], ans: 0 },
+      { id: "s2-67", sec: 2, num: 67, type: "mc", keys: ["A", "B", "C"], text: "The objects in this ___ are very old.", opts: ["museum", "kitchen", "lift"], ans: 0 },
+      { id: "s2-68", sec: 2, num: 68, type: "mc", keys: ["A", "B", "C"], text: "I don't feel well. Where is the ___?", opts: ["pharmacy", "station", "cinema"], ans: 0 },
+      { id: "s2-69", sec: 2, num: 69, type: "mc", keys: ["A", "B", "C"], text: "Lots of people buy clothes in the ___.", opts: ["department store", "post office", "airport"], ans: 0 },
+      { id: "s2-70", sec: 2, num: 70, type: "mc", keys: ["A", "B", "C"], text: "The parking ___ is behind the office.", opts: ["area", "ticket", "seat"], ans: 0 },
+      { id: "s2-71", sec: 2, num: 71, type: "mc", keys: ["A", "B", "C"], text: "Take the ___. There isn't a lift.", opts: ["stairs", "bus", "plane"], ans: 0 },
+      { id: "s2-72", sec: 2, num: 72, type: "mc", keys: ["A", "B", "C"], text: "I sometimes ___ friends at the weekend.", opts: ["meet", "buy", "sell"], ans: 0 },
+      { id: "s2-73", sec: 2, num: 73, type: "mc", keys: ["A", "B", "C"], text: "It's cold outside. ___ a hot drink.", opts: ["Have", "Make", "Do"], ans: 0 },
+      { id: "s2-74", sec: 2, num: 74, type: "mc", keys: ["A", "B", "C"], text: "Can you ___ the kitchen, please?", opts: ["clean", "open", "close"], ans: 0 },
+      { id: "s2-75", sec: 2, num: 75, type: "mc", keys: ["A", "B", "C"], text: "For my birthday, my husband ___ my favourite food.", opts: ["cooked", "wrote", "sang"], ans: 0 },
+      { id: "s2-76", sec: 2, num: 76, type: "mc", keys: ["A", "B", "C"], text: "Karl doesn't like ___ coffee.", opts: ["black", "blue", "tall"], ans: 0 },
+      { id: "s2-77", sec: 2, num: 77, type: "mc", keys: ["A", "B", "C"], text: "My friend doesn't have a job now. She's ___.", opts: ["unemployed", "tired", "hungry"], ans: 0 },
+      { id: "s2-78", sec: 2, num: 78, type: "mc", keys: ["A", "B", "C"], text: "Valentina has very long ___.", opts: ["hair", "eyes", "ears"], ans: 0 },
+      { id: "s2-79", sec: 2, num: 79, type: "mc", keys: ["A", "B", "C"], text: "My grandmother's ___ aren't good. She has glasses.", opts: ["eyes", "hands", "feet"], ans: 0 },
+      { id: "s2-80", sec: 2, num: 80, type: "mc", keys: ["A", "B", "C"], text: "On Saturday morning, we ___ for a walk.", opts: ["went", "did", "made"], ans: 0 },
+      { id: "s2-81", sec: 2, num: 81, type: "mc", keys: ["A", "B", "C"], text: "People play ___ in many countries.", opts: ["football", "sleep", "homework"], ans: 0 },
+      { id: "s2-82", sec: 2, num: 82, type: "mc", keys: ["A", "B", "C"], text: "Rani goes to the ___ every morning before work.", opts: ["gym", "bed", "sleep"], ans: 0 },
+      { id: "s2-83", sec: 2, num: 83, type: "mc", keys: ["A", "B", "C"], text: "Let's ___ in a hotel this weekend!", opts: ["stay", "live", "work"], ans: 0 },
+      { id: "s2-84", sec: 2, num: 84, type: "mc", keys: ["A", "B", "C"], text: "He ___ hotels and flights online.", opts: ["books", "reads", "writes"], ans: 0 },
+      { id: "s2-85", sec: 2, num: 85, type: "mc", keys: ["A", "B", "C"], text: "Don't ___ to the city centre. It takes an hour.", opts: ["walk", "speak", "listen"], ans: 0 },
+      { id: "s2-86", sec: 2, num: 86, type: "mc", keys: ["A", "B", "C"], text: "I want to ___ a film tonight.", opts: ["watch", "cook", "wash"], ans: 0 },
+      { id: "s2-87", sec: 2, num: 87, type: "mc", keys: ["A", "B", "C"], text: "Nuria was in Paris ___ 2018.", opts: ["in", "on", "at"], ans: 0 },
+      { id: "s2-88", sec: 2, num: 88, type: "mc", keys: ["A", "B", "C"], text: "Last month, Igor bought some new ___.", opts: ["shoes", "weather", "news"], ans: 0 },
+      { id: "s2-89", sec: 2, num: 89, type: "mc", keys: ["A", "B", "C"], text: "We went to a ___ last Saturday.", opts: ["concert", "homework", "breakfast"], ans: 0 },
+      { id: "s2-90", sec: 2, num: 90, type: "mc", keys: ["A", "B", "C"], text: "Can you call a ___ for me, please?", opts: ["taxi", "house", "street"], ans: 0 },
+
+      // Section 3 (91-100)
+      { id: "s3-91", sec: 3, num: 91, type: "mc", keys: ["A", "B", "C"], text: "Sorry, can you ___ that, please?", opts: ["repeat", "reply", "report"], ans: 0 },
+      { id: "s3-92", sec: 3, num: 92, type: "mc", keys: ["A", "B", "C"], text: "Hi, Lina. How's ___?", opts: ["it going", "it go", "going it"], ans: 0 },
+      { id: "s3-93", sec: 3, num: 93, type: "mc", keys: ["A", "B", "C"], text: "Can I ___ these trousers on?", opts: ["try", "put", "take"], ans: 0 },
+      { id: "s3-94", sec: 3, num: 94, type: "mc", keys: ["A", "B", "C"], text: "How much is ___?", opts: ["that", "those", "these"], ans: 0 },
+      { id: "s3-95", sec: 3, num: 95, type: "mc", keys: ["A", "B", "C"], text: "___ I use your tablet?", opts: ["Can", "Am", "Do"], ans: 0 },
+      { id: "s3-96", sec: 3, num: 96, type: "mc", keys: ["A", "B", "C"], text: "___ far is the supermarket?", opts: ["How", "Who", "What"], ans: 0 },
+      { id: "s3-97", sec: 3, num: 97, type: "mc", keys: ["A", "B", "C"], text: "The bank is in ___ of the post office.", opts: ["front", "side", "next"], ans: 0 },
+      { id: "s3-98", sec: 3, num: 98, type: "mc", keys: ["A", "B", "C"], text: "A: My back ___. B: Poor you.", opts: ["hurts", "works", "opens"], ans: 0 },
+      { id: "s3-99", sec: 3, num: 99, type: "mc", keys: ["A", "B", "C"], text: "Can I have a ___ to Geneva, please?", opts: ["ticket", "menu", "key"], ans: 0 },
+      { id: "s3-100", sec: 3, num: 100, type: "mc", keys: ["A", "B", "C"], text: "The train leaves from ___ twelve.", opts: ["platform", "gate", "room"], ans: 0 },
+
+      // Section 4: Listening fill-in (1-5) — ALWAYS WRONG
+      { id: "s4-1", sec: 4, num: 1, type: "text", listening: true, text: "Mark moved to the city ___." },
+      { id: "s4-2", sec: 4, num: 2, type: "text", listening: true, text: "Mark's wife feels ___ in Vancouver." },
+      { id: "s4-3", sec: 4, num: 3, type: "text", listening: true, text: "Kristian plays in a ___ team." },
+      { id: "s4-4", sec: 4, num: 4, type: "text", listening: true, text: "Kristian matches are on ___." },
+      { id: "s4-5", sec: 4, num: 5, type: "text", listening: true, text: "The family like to eat ___." },
+
+      // Section 5: Listening a/b/c (1-5) — ALWAYS WRONG
+      { id: "s5-1", sec: 5, num: 1, type: "mc", keys: ["a", "b", "c"], listening: true, text: "Mark works for a ___ company.", opts: ["option a", "option b", "option c"] },
+      { id: "s5-2", sec: 5, num: 2, type: "mc", keys: ["a", "b", "c"], listening: true, text: "Mark's wife likes to go ___.", opts: ["option a", "option b", "option c"] },
+      { id: "s5-3", sec: 5, num: 3, type: "mc", keys: ["a", "b", "c"], listening: true, text: "The city has some good ___.", opts: ["option a", "option b", "option c"] },
+      { id: "s5-4", sec: 5, num: 4, type: "mc", keys: ["a", "b", "c"], listening: true, text: "The family goes out for lunch on ___.", opts: ["option a", "option b", "option c"] },
+      { id: "s5-5", sec: 5, num: 5, type: "mc", keys: ["a", "b", "c"], listening: true, text: "A restaurant they like has good sandwiches and ___.", opts: ["option a", "option b", "option c"] }
+    ];
+
+    const state = {
+      checked: false,
+      filter: "all",
+      answers: {} // { [item.id]: number | string }
+    };
+
+    const el = {
+      checkBtn: document.getElementById("checkBtn"),
+      resetBtn: document.getElementById("resetBtn"),
+      ringFg: document.getElementById("ringFg"),
+      ringPct: document.getElementById("ringPct"),
+      resultsTitle: document.getElementById("resultsTitle"),
+      overallBadge: document.getElementById("overallBadge"),
+      pillCorrect: document.getElementById("pillCorrect"),
+      pillWrong: document.getElementById("pillWrong"),
+      pillListening: document.getElementById("pillListening"),
+      pillAnswered: document.getElementById("pillAnswered"),
+      sectionScoresRow: document.getElementById("sectionScoresRow"),
+      filterAll: document.getElementById("filterAll"),
+      filterListening: document.getElementById("filterListening"),
+      filterIncorrect: document.getElementById("filterIncorrect"),
+      sectionsRoot: document.getElementById("sectionsRoot"),
+      toast: document.getElementById("toast")
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2400);
+    }
+
+    function evaluateItem(item) {
+      if (item.listening) return false; // Always incorrect
+      const val = state.answers[item.id];
+      return val === item.ans;
+    }
+
+    function computeStats() {
+      let correct = 0;
+      let wrong = 0;
+      let answered = 0;
+      const bySec = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+
+      for (const item of ITEMS) {
+        const val = state.answers[item.id];
+        const isAns = item.type === "text" ? (typeof val === "string" && val.trim().length > 0) : (val !== undefined);
+        if (isAns) answered++;
+
+        if (state.checked) {
+          const ok = evaluateItem(item);
+          if (ok) {
+            correct++;
+            bySec[item.sec]++;
+          } else {
+            wrong++;
+          }
+        }
+      }
+
+      const pct = state.checked ? Math.round((correct / 140) * 100) : 0;
+      return { correct, wrong, answered, pct, bySec };
+    }
+
+    function renderSummary() {
+      const { correct, wrong, answered, pct, bySec } = computeStats();
+      const circumference = 2 * Math.PI * 50;
+      const offset = circumference - (pct / 100) * circumference;
+
+      el.ringFg.style.strokeDashoffset = String(offset);
+      el.ringPct.textContent = `${pct}%`;
+      el.overallBadge.textContent = `Overall: ${correct}/140`;
+      el.pillCorrect.textContent = `Correct: ${correct}`;
+      el.pillWrong.textContent = `Incorrect: ${wrong}`;
+      el.pillAnswered.textContent = `Answered: ${answered} / 110`;
+
+      el.sectionScoresRow.innerHTML = SECTIONS.map(sec =>
+        `<span class="sec-score-chip">Section ${sec.id}: ${bySec[sec.id]}/${sec.maxPoints}</span>`
+      ).join("");
+
+      el.filterAll.classList.toggle("active", state.filter === "all");
+      el.filterListening.classList.toggle("active", state.filter === "listening");
+      el.filterIncorrect.classList.toggle("active", state.filter === "incorrect");
+      el.filterIncorrect.textContent = `Incorrect (${wrong})`;
+    }
+
+    function renderSections() {
+      const root = el.sectionsRoot;
+      root.innerHTML = "";
+      let renderedCount = 0;
+
+      for (const sec of SECTIONS) {
+        const secItems = ITEMS.filter(item => {
+          if (item.sec !== sec.id) return false;
+          if (state.filter === "listening") return Boolean(item.listening);
+          if (state.filter === "incorrect") return state.checked && !evaluateItem(item);
+          return true;
+        });
+
+        if (secItems.length === 0) continue;
+        renderedCount += secItems.length;
+
+        const block = document.createElement("section");
+        block.className = "section-block";
+        block.id = `sec-${sec.id}`;
+
+        const banner = document.createElement("div");
+        banner.className = "section-banner";
+        banner.innerHTML = `
+          <h2>${sec.title}</h2>
+          <span class="points-label">${sec.pointsLabel}</span>
+        `;
+        block.appendChild(banner);
+
+        if (sec.id === 4 || sec.id === 5) {
+          const note = document.createElement("div");
+          note.className = "listening-note";
+          note.textContent = "Listening note: No audio or transcript was provided in the video. All items in this section always score as incorrect when checked.";
+          block.appendChild(note);
+        }
+
+        const list = document.createElement("div");
+        list.className = "question-list";
+
+        for (const item of secItems) {
+          const val = state.answers[item.id];
+          const isAnswered = item.type === "text" ? (typeof val === "string" && val.trim().length > 0) : (val !== undefined);
+          const isCorrect = state.checked && evaluateItem(item);
+          const isWrong = state.checked && !isCorrect;
+
+          const card = document.createElement("article");
+          card.className = `q-card ${isCorrect ? "is-correct" : ""} ${isWrong ? "is-wrong" : ""}`;
+
+          let badgeHtml = `<span class="q-badge unanswered">${isAnswered ? "Answered" : "not answered"}</span>`;
+          if (state.checked) {
+            badgeHtml = isCorrect
+              ? `<span class="q-badge correct">Correct</span>`
+              : `<span class="q-badge wrong">${item.listening ? "Listening · Incorrect" : "Incorrect"}</span>`;
+          }
+
+          let bodyHtml = "";
+          if (item.type === "mc") {
+            const optsHtml = item.opts.map((optText, idx) => {
+              const cls = ["opt-btn"];
+              if (state.checked) {
+                if (!item.listening && idx === item.ans) cls.push("opt-correct");
+                if (idx === val && (item.listening || idx !== item.ans)) cls.push("opt-wrong");
+              } else if (idx === val) {
+                cls.push("selected");
+              }
+              return `
+                <button type="button" class="${cls.join(" ")}" data-id="${item.id}" data-opt="${idx}">
+                  <span class="opt-key">${item.keys[idx]}</span>
+                  <span>${optText}</span>
+                </button>
+              `;
+            }).join("");
+            bodyHtml = `<div class="opts-grid">${optsHtml}</div>`;
+          } else {
+            const safeVal = typeof val === "string" ? val.replace(/"/g, "&quot;") : "";
+            bodyHtml = `
+              <div class="text-input-row">
+                <input type="text" class="fill-input" data-id="${item.id}" value="${safeVal}" placeholder="Type 1–2 words..." />
+              </div>
+            `;
+          }
+
+          let noteHtml = "";
+          if (state.checked && item.listening) {
+            noteHtml = `<div class="q-note">Marked incorrect: no audio/script was provided in the video.</div>`;
+          } else if (state.checked && isWrong) {
+            noteHtml = `<div class="q-note">Correct answer: ${item.keys[item.ans]}) ${item.opts[item.ans]}</div>`;
+          }
+
+          card.innerHTML = `
+            <div class="q-head">
+              <span class="q-num">${item.num}.</span>
+              ${badgeHtml}
+            </div>
+            <div class="q-text">${item.text}</div>
+            ${bodyHtml}
+            ${noteHtml}
+          `;
+          list.appendChild(card);
+        }
+
+        block.appendChild(list);
+        root.appendChild(block);
+      }
+
+      if (renderedCount === 0) {
+        root.innerHTML = `<div class="empty-msg">No items match this filter yet. Click <strong>Check Answers</strong> or switch to <strong>All (110)</strong>.</div>`;
+      }
+    }
+
+    function renderAll() {
+      renderSummary();
+      renderSections();
+    }
+
+    el.sectionsRoot.addEventListener("click", (e) => {
+      const btn = e.target.closest(".opt-btn");
+      if (!btn) return;
+      state.answers[btn.dataset.id] = Number(btn.dataset.opt);
+      renderAll();
+    });
+
+    el.sectionsRoot.addEventListener("input", (e) => {
+      const input = e.target.closest(".fill-input");
+      if (!input) return;
+      state.answers[input.dataset.id] = input.value;
+      renderSummary();
+    });
+
+    el.checkBtn.addEventListener("click", () => {
+      state.checked = true;
+      renderAll();
+      const { correct } = computeStats();
+      showToast(`Checked: ${correct}/140 (Sections 4 & 5 marked incorrect)`);
+    });
+
+    el.resetBtn.addEventListener("click", () => {
+      state.checked = false;
+      state.filter = "all";
+      state.answers = {};
+      renderAll();
+      showToast("Reset complete");
+    });
+
+    document.querySelectorAll("[data-jump]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (state.filter !== "all") {
+          state.filter = "all";
+          renderAll();
+        }
+        const target = document.getElementById(btn.dataset.jump);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        renderAll();
+      });
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
